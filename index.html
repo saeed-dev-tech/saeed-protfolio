@@ -1,0 +1,3124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saeed Ullah — Mobile Application Developer</title>
+  <meta name="description" content="Portfolio of Saeed Ullah, Mobile Application Developer crafting high-performance Android &amp; iOS apps with Kotlin, Flutter, and Jetpack Compose — 260K+ downloads on Google Play and the App Store." />
+  <meta property="og:title" content="Saeed Ullah — Mobile Application Developer" />
+  <meta property="og:description" content="Portfolio of Saeed Ullah, Mobile Application Developer crafting high-performance Android &amp; iOS apps with Kotlin, Flutter, and Jetpack Compose — 260K+ downloads on Google Play and the App Store." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-secondary: #12151a;
+      --card: #161a20;
+      --card-hover: #1b2028;
+      --border: #242a33;
+      --border-bright: #323b48;
+      --text: #ecebe6;
+      --muted: #9aa0a8;
+      --lime: #c8ff3e;
+      --lime-dim: rgba(200, 255, 62, 0.12);
+      --cyan: #3ee0ff;
+      --cyan-dim: rgba(62, 224, 255, 0.12);
+      --font-display: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 12px;
+      --container: 1180px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Background Grid + Ambient Glows */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 85%);
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.16;
+    }
+
+    .glow-lime {
+      width: 560px;
+      height: 560px;
+      top: -160px;
+      right: -120px;
+      background: var(--lime);
+    }
+
+    .glow-cyan {
+      width: 520px;
+      height: 520px;
+      bottom: -160px;
+      left: -140px;
+      background: var(--cyan);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Section Header Pattern */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 96px 0;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--lime);
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 44px;
+      text-wrap: balance;
+    }
+
+    .section-heading .muted {
+      display: block;
+      color: var(--muted);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== 1. NAVBAR ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease, padding 0.28s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(11, 13, 16, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+      padding: 13px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand .dot {
+      color: var(--lime);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1.5px;
+      background: var(--lime);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .hire-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-hire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background-color: var(--lime);
+      color: #0b0d10;
+      font-weight: 700;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--ease-out), box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-hire:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200, 255, 62, 0.25);
+    }
+
+    .hire-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 248px;
+      padding: 8px;
+      border-radius: var(--radius-md);
+      background: rgba(22, 26, 32, 0.98);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      flex-direction: column;
+      gap: 4px;
+      z-index: 120;
+    }
+
+    .hire-dropdown.open {
+      display: flex;
+    }
+
+    .hire-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      color: var(--text);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .hire-option:hover {
+      background: rgba(200, 255, 62, 0.1);
+    }
+
+    .hire-option-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--lime);
+      flex-shrink: 0;
+    }
+
+    .hire-option-icon.cyan {
+      color: var(--cyan);
+    }
+
+    .hire-option-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .hire-option-title {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .hire-option-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 16px;
+      right: 16px;
+      margin-top: 8px;
+      background: rgba(22, 26, 32, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--text);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-menu a:hover {
+      background: rgba(200, 255, 62, 0.08);
+      color: var(--lime);
+    }
+
+    .mobile-menu .mobile-hire {
+      margin-top: 8px;
+      padding: 12px 14px;
+      background: var(--lime);
+      color: #0b0d10;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+      border-radius: 999px;
+      width: 100%;
+    }
+
+    .mobile-menu .mobile-hire:hover {
+      background: #d4ff66;
+      color: #0b0d10;
+    }
+
+    .mobile-hire-options {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mobile-hire-options.open {
+      display: grid;
+    }
+
+    .mobile-hire-options a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-bright);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mobile-hire-options a:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* ==================== 2. HERO ==================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 112px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(22, 26, 32, 0.9);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      margin-bottom: 26px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 0 rgba(200, 255, 62, 0.7);
+      animation: pulse-lime 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse-lime {
+      0% { box-shadow: 0 0 0 0 rgba(200, 255, 62, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(200, 255, 62, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 255, 62, 0); }
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 8.2vw, 6.2rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin-bottom: 22px;
+    }
+
+    .hero-name .line-solid {
+      display: block;
+      color: var(--text);
+    }
+
+    .hero-name .line-outline {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.25px var(--text);
+    }
+
+    .hero-name .lime-period {
+      color: var(--lime);
+      -webkit-text-stroke: 0;
+    }
+
+    .typing-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      color: var(--text);
+      margin-bottom: 20px;
+      min-height: 32px;
+    }
+
+    .typing-prefix {
+      color: var(--muted);
+    }
+
+    .typing-text {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--lime);
+      vertical-align: middle;
+      animation: blink-cursor 0.85s steps(1) infinite;
+    }
+
+    @keyframes blink-cursor {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .hero-intro {
+      font-size: 1.0625rem;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .hero-intro strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #0b0d10;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      transition: transform 0.18s var(--ease-out), box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(200, 255, 62, 0.25);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border-bright);
+      background: rgba(22, 26, 32, 0.6);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .social-circle:hover {
+      transform: translateY(-3px);
+      border-color: var(--lime);
+      color: var(--lime);
+      background: var(--lime-dim);
+    }
+
+    .social-circle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* Hero Right: CSS Phone Mockup */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 10px;
+    }
+
+    .phone-float-wrap {
+      position: relative;
+      transform: rotate(-6deg);
+      animation: float-phone 6s ease-in-out infinite;
+    }
+
+    @keyframes float-phone {
+      0%, 100% { transform: rotate(-6deg) translateY(0px); }
+      50% { transform: rotate(-5deg) translateY(-12px); }
+    }
+
+    .phone-frame {
+      width: 312px;
+      border-radius: 42px;
+      background: linear-gradient(155deg, #1d222b 0%, #101318 100%);
+      border: 1.5px solid #2e3642;
+      padding: 14px;
+      box-shadow:
+        0 32px 72px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 80px rgba(62, 224, 255, 0.09);
+    }
+
+    .phone-screen {
+      background: #0d1015;
+      border-radius: 30px;
+      padding: 14px 14px 18px;
+      border: 1px solid #1e242d;
+      overflow: hidden;
+    }
+
+    .phone-notch {
+      width: 96px;
+      height: 20px;
+      background: #050608;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+
+    .phone-camera {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1b2432;
+      border: 1px solid #2b384d;
+    }
+
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .phone-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .phone-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--lime);
+      background: var(--lime-dim);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .phone-app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .phone-app-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      opacity: 0;
+      transform: translateX(18px);
+      animation: slide-app-in 0.55s var(--ease-out) forwards;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .phone-app-item:hover {
+      border-color: var(--lime);
+      background: var(--card-hover);
+    }
+
+    .phone-app-item:nth-child(1) { animation-delay: 0.15s; }
+    .phone-app-item:nth-child(2) { animation-delay: 0.30s; }
+    .phone-app-item:nth-child(3) { animation-delay: 0.45s; }
+    .phone-app-item:nth-child(4) { animation-delay: 0.60s; }
+    .phone-app-item:nth-child(5) { animation-delay: 0.75s; }
+
+    @keyframes slide-app-in {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .phone-app-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-app-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .phone-app-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .phone-app-meta {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .phone-app-meta .dl {
+      color: var(--lime);
+    }
+
+    .floating-chip {
+      position: absolute;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(22, 26, 32, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-bright);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .chip-downloads {
+      top: 12%;
+      right: -8px;
+      color: var(--lime);
+      border-color: rgba(200, 255, 62, 0.35);
+      animation: float-chip-a 4.8s ease-in-out infinite;
+    }
+
+    .chip-rating {
+      bottom: 12%;
+      left: -12px;
+      color: var(--cyan);
+      border-color: rgba(62, 224, 255, 0.35);
+      animation: float-chip-b 5.4s ease-in-out infinite;
+    }
+
+    @keyframes float-chip-a {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes float-chip-b {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ==================== 3. STATS BAR ==================== */
+    .stats-section {
+      padding: 24px 0 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--lime);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .stat-card:nth-child(2) .stat-value,
+    .stat-card:nth-child(4) .stat-value {
+      color: var(--cyan);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ==================== 4. INFINITE MARQUEE ==================== */
+    .marquee-wrap {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+      padding: 18px 0;
+      margin: 28px 0 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 34s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .marquee-sep {
+      color: var(--lime);
+      font-size: 0.85rem;
+    }
+
+    /* ==================== 5. ABOUT ==================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .about-prose p {
+      font-size: 1.035rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .about-prose p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-row:first-child {
+      padding-top: 0;
+    }
+
+    .info-key {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .info-val a:hover {
+      color: var(--lime);
+      text-decoration: underline;
+    }
+
+    .info-val.lime {
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* ==================== 6. EXPERIENCE ==================== */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--lime), var(--cyan));
+      border-radius: 2px;
+    }
+
+    .job-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .job-dot {
+      position: absolute;
+      left: -36px;
+      top: 34px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--lime);
+      box-shadow: 0 0 14px rgba(200, 255, 62, 0.55);
+    }
+
+    .job-card:nth-child(2) .job-dot {
+      border-color: #82ef9f;
+      box-shadow: 0 0 14px rgba(130, 239, 159, 0.4);
+    }
+
+    .job-card:nth-child(3) .job-dot {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(62, 224, 255, 0.45);
+    }
+
+    .job-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .job-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .job-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .now-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #0b0d10;
+      letter-spacing: 0.05em;
+    }
+
+    .job-company {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--lime);
+    }
+
+    .date-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .job-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 28px;
+    }
+
+    .job-bullets li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.935rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .job-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .job-bullets li.extra-bullet {
+      display: none;
+    }
+
+    .job-card.expanded .job-bullets li.extra-bullet {
+      display: block;
+    }
+
+    .toggle-bullets {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .toggle-bullets:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-dim);
+    }
+
+    /* ==================== 7. PROJECTS ==================== */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      overflow: hidden;
+      transition: transform 0.24s var(--ease-out), border-color 0.24s ease;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        580px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(200, 255, 62, 0.085),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .project-identity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .project-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      background: var(--bg-secondary);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .project-subtitle {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .project-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .badge.lime {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0b0d10;
+      font-weight: 700;
+    }
+
+    .badge.cyan {
+      border-color: rgba(62, 224, 255, 0.35);
+      color: var(--cyan);
+    }
+
+    .store-buttons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: #07080a;
+      border: 1px solid #2b323d;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.18s var(--ease-out), border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--lime);
+      background: #0e1116;
+    }
+
+    .store-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .store-btn-sub {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+
+    .store-btn-main {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .project-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 28px;
+      margin-bottom: 22px;
+    }
+
+    .project-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.935rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .project-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    .tech-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: rgba(11, 13, 16, 0.75);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .gallery-strip {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-bright) transparent;
+    }
+
+    .gallery-strip::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .gallery-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .gallery-strip::-webkit-scrollbar-thumb {
+      background: var(--border-bright);
+      border-radius: 999px;
+    }
+
+    .screenshot-btn {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      border-radius: 18px;
+      padding: 0;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--bg-secondary);
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .screenshot-btn:hover {
+      transform: translateY(-6px);
+      border-color: var(--lime);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .screenshot-btn img {
+      height: 360px;
+      width: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==================== 8. SKILLS & LANGUAGES ==================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .skill-card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out);
+      cursor: default;
+    }
+
+    .skill-pill:hover {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0b0d10;
+      font-weight: 600;
+      transform: translateY(-2px);
+    }
+
+    .languages-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+
+    .languages-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .lang-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .lang-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .lang-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lang-level {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--lime);
+      white-space: nowrap;
+    }
+
+    .lang-bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .lang-bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lime) 0%, var(--cyan) 100%);
+      transition: width 1.1s var(--ease-out);
+    }
+
+    /* ==================== 9. EDUCATION ==================== */
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      transition: transform 0.22s var(--ease-out), border-color 0.22s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .edu-icon-tile {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--lime) 0%, var(--cyan) 100%);
+      color: #0b0d10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(62, 224, 255, 0.16);
+    }
+
+    .edu-icon-tile svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .edu-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .edu-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .edu-school {
+      font-size: 0.98rem;
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .edu-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px 28px;
+    }
+
+    .edu-checklist li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 0.935rem;
+      color: var(--muted);
+    }
+
+    .edu-checklist li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* ==================== 10. CONTACT ==================== */
+    .contact-box {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      padding: 64px 44px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 255, 62, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+
+    .contact-heading span {
+      color: var(--lime);
+    }
+
+    .contact-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin: 0 auto 30px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3.3vw, 2.5rem);
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--lime);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 8px;
+      margin-bottom: 36px;
+      word-break: break-all;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    .contact-email:hover {
+      color: var(--lime);
+    }
+
+    .contact-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* ==================== 11. FOOTER ==================== */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ==================== LIGHTBOX ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(7, 9, 12, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 92vw;
+      max-height: 88vh;
+    }
+
+    .lightbox-img {
+      max-width: 82vw;
+      max-height: 84vh;
+      border-radius: 20px;
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+      object-fit: contain;
+    }
+
+    .lb-btn {
+      position: fixed;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(22, 26, 32, 0.9);
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .lb-btn:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: #1a2028;
+    }
+
+    .lb-close {
+      top: 22px;
+      right: 24px;
+    }
+
+    .lb-prev {
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lb-next {
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lb-caption {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(22, 26, 32, 0.9);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .skills-grid,
+      .lang-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 108px;
+        min-height: auto;
+      }
+
+      .hero-visual {
+        margin-top: 12px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .job-bullets,
+      .project-bullets,
+      .edu-checklist {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 72px 0;
+      }
+
+      .nav-links,
+      .nav-actions .btn-hire {
+        display: none;
+      }
+
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .floating-chip {
+        display: none;
+      }
+
+      .phone-float-wrap {
+        transform: rotate(-3deg);
+      }
+
+      .phone-frame {
+        width: 286px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 20px 18px;
+      }
+
+      .project-card,
+      .job-card,
+      .edu-card,
+      .contact-box {
+        padding: 24px 20px;
+      }
+
+      .edu-card {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .screenshot-btn img {
+        height: 290px;
+      }
+
+      .timeline {
+        padding-left: 26px;
+      }
+
+      .job-dot {
+        left: -26px;
+        width: 14px;
+        height: 14px;
+      }
+
+      .lb-prev {
+        left: 12px;
+      }
+
+      .lb-next {
+        right: 12px;
+      }
+
+      .lb-close {
+        top: 14px;
+        right: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="glow-orb glow-lime"></div>
+    <div class="glow-orb glow-cyan"></div>
+  </div>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">saeed<span class="dot">.</span>dev</a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="hire-wrap" id="hireWrap">
+          <button type="button" class="btn-hire" id="hireBtn" aria-expanded="false" aria-haspopup="true" aria-controls="hireDropdown">Hire Me</button>
+          <div class="hire-dropdown" id="hireDropdown" role="menu" aria-label="Contact options">
+            <a href="https://wa.me/923109964234" target="_blank" rel="noopener" class="hire-option" role="menuitem">
+              <span class="hire-option-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.77-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.08.13.08.73-.16 1.41Z"/></svg>
+              </span>
+              <span>
+                <span class="hire-option-title">WhatsApp</span>
+                <span class="hire-option-sub">+92 310 9964234</span>
+              </span>
+            </a>
+            <a href="mailto:saeedkhattak1@outlook.com" class="hire-option" role="menuitem">
+              <span class="hire-option-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <span>
+                <span class="hire-option-title">Email</span>
+                <span class="hire-option-sub">saeedkhattak1@outlook.com</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile Navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="mobile-hire" id="mobileHireBtn" aria-expanded="false" aria-controls="mobileHireOptions">Hire Me</button>
+      <div class="mobile-hire-options" id="mobileHireOptions">
+        <a href="https://wa.me/923109964234" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:saeedkhattak1@outlook.com">Email</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for new projects · Remote</span>
+          </div>
+
+          <h1 class="hero-name">
+            <span class="line-solid">Saeed</span>
+            <span class="line-outline">Ullah<span class="lime-period">.</span></span>
+          </h1>
+
+          <div class="typing-row" aria-live="polite">
+            <span class="typing-prefix">I build</span>
+            <span class="typing-text" id="typingText">Android apps with Kotlin.</span><span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-intro">
+            Mobile Application Developer crafting high-performance Android &amp; iOS apps with <strong>Kotlin</strong>, <strong>Flutter</strong> and <strong>Jetpack Compose</strong> — apps that have reached <strong>260K+ downloads</strong> on the stores.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">View My Work →</a>
+            <a href="#contact" class="btn-outline">Let's Talk</a>
+          </div>
+
+          <div class="social-row">
+            <a href="https://github.com/saeed-dev-tech" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/saeed-khattak-%F0%9F%93%B1-b341aa184/" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </a>
+            <a href="mailto:saeedkhattak1@outlook.com" class="social-circle" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a href="tel:+923109964234" class="social-circle" aria-label="Phone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-chip chip-downloads">260K+ downloads</div>
+          <div class="floating-chip chip-rating">★ 4.3 avg rating</div>
+
+          <div class="phone-float-wrap">
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-notch"><div class="phone-camera"></div></div>
+                <div class="phone-header">
+                  <span class="phone-title">My Apps</span>
+                  <span class="phone-badge">5 Live</span>
+                </div>
+                <div class="phone-app-list">
+                  <a href="#project-panda" class="phone-app-item">
+                    <img src="images/panda-icon.png" alt="Panda Bo icon" class="phone-app-icon" />
+                    <div class="phone-app-info">
+                      <div class="phone-app-name">Panda Bo – Study Planner</div>
+                      <div class="phone-app-meta"><span class="dl">50K+</span><span>★ 4.3 · Android &amp; iOS</span></div>
+                    </div>
+                  </a>
+                  <a href="#project-translator" class="phone-app-item">
+                    <img src="images/translator-icon.png" alt="All Language Translator icon" class="phone-app-icon" />
+                    <div class="phone-app-info">
+                      <div class="phone-app-name">All Language Translator</div>
+                      <div class="phone-app-meta"><span class="dl">100K+</span><span>★ 4.3 · Compose</span></div>
+                    </div>
+                  </a>
+                  <a href="#project-video" class="phone-app-item">
+                    <img src="images/video-icon.png" alt="HD Video Player icon" class="phone-app-icon" />
+                    <div class="phone-app-info">
+                      <div class="phone-app-name">HD Video Player</div>
+                      <div class="phone-app-meta"><span class="dl">100K+</span><span>★ 4.2 · ExoPlayer</span></div>
+                    </div>
+                  </a>
+                  <a href="#project-calmbaby" class="phone-app-item">
+                    <img src="images/calmbaby-icon.png" alt="CalmBaby icon" class="phone-app-icon" />
+                    <div class="phone-app-info">
+                      <div class="phone-app-name">CalmBaby – Sleep</div>
+                      <div class="phone-app-meta"><span class="dl">10K+</span><span>Compose · Audio</span></div>
+                    </div>
+                  </a>
+                  <a href="#project-vein" class="phone-app-item">
+                    <img src="images/vein-icon.png" alt="Vein icon" class="phone-app-icon" />
+                    <div class="phone-app-info">
+                      <div class="phone-app-name">Vein – Water &amp; Supps</div>
+                      <div class="phone-app-meta"><span class="dl">App Store</span><span>iOS · IAP</span></div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STATS BAR -->
+    <section class="stats-section reveal">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" data-target="260" data-suffix="K+">0</div>
+            <div class="stat-label">total app downloads across Play Store &amp; App Store</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-target="4" data-suffix="+">0</div>
+            <div class="stat-label">years building production mobile applications</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-target="5" data-suffix="">0</div>
+            <div class="stat-label">apps live in the stores right now</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-target="4.3" data-decimals="1" data-suffix="★">0</div>
+            <div class="stat-label">average store rating across published apps</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INFINITE MARQUEE -->
+    <div class="marquee-wrap" aria-label="Core mobile technologies">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Kotlin</span><span class="marquee-sep">✦</span>
+          <span>Flutter</span><span class="marquee-sep">✦</span>
+          <span>Jetpack Compose</span><span class="marquee-sep">✦</span>
+          <span>MVVM</span><span class="marquee-sep">✦</span>
+          <span>Clean Architecture</span><span class="marquee-sep">✦</span>
+          <span>Firebase</span><span class="marquee-sep">✦</span>
+          <span>AdMob</span><span class="marquee-sep">✦</span>
+          <span>In-App Purchases</span><span class="marquee-sep">✦</span>
+          <span>Coroutines &amp; Flow</span><span class="marquee-sep">✦</span>
+          <span>ExoPlayer</span><span class="marquee-sep">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Kotlin</span><span class="marquee-sep">✦</span>
+          <span>Flutter</span><span class="marquee-sep">✦</span>
+          <span>Jetpack Compose</span><span class="marquee-sep">✦</span>
+          <span>MVVM</span><span class="marquee-sep">✦</span>
+          <span>Clean Architecture</span><span class="marquee-sep">✦</span>
+          <span>Firebase</span><span class="marquee-sep">✦</span>
+          <span>AdMob</span><span class="marquee-sep">✦</span>
+          <span>In-App Purchases</span><span class="marquee-sep">✦</span>
+          <span>Coroutines &amp; Flow</span><span class="marquee-sep">✦</span>
+          <span>ExoPlayer</span><span class="marquee-sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ABOUT -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <span class="section-label">// 01 — about me</span>
+        <h2 class="section-heading">
+          Crafted for speed,
+          <span class="muted">built to scale.</span>
+        </h2>
+
+        <div class="about-grid">
+          <div class="about-prose">
+            <p>
+              I'm a Mobile Application Developer specializing in <strong>Kotlin</strong>, <strong>Flutter</strong>, and <strong>Jetpack Compose</strong>, with deep hands-on experience architecting maintainable codebases using <strong>MVVM</strong>, Clean Architecture, Coroutines, and Flow.
+            </p>
+            <p>
+              Over the past four years, I've shipped apps end-to-end — from initial architecture and responsive Material Design UI to REST API / Firebase integrations and full release management on both the <strong>Google Play Store</strong> and <strong>Apple App Store</strong>, reaching <strong>260,000+ downloads</strong>.
+            </p>
+            <p>
+              Beyond engineering clean mobile experiences, I focus on sustainable product growth through <strong>AdMob</strong> (Banner, Interstitial, Rewarded), <strong>Ads Mediation</strong>, <strong>In-App Purchases</strong>, and subscription funnels that balance retention with revenue.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <div class="info-row">
+              <span class="info-key">Name</span>
+              <span class="info-val">Saeed Ullah</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Role</span>
+              <span class="info-val">Mobile Application Developer</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Location</span>
+              <span class="info-val">Islamabad, Pakistan</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Email</span>
+              <span class="info-val"><a href="mailto:saeedkhattak1@outlook.com">saeedkhattak1@outlook.com</a></span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Phone</span>
+              <span class="info-val"><a href="tel:+923109964234">+92 310 9964234</a></span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Languages</span>
+              <span class="info-val">Urdu (Native), English (C2)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Work mode</span>
+              <span class="info-val lime">Remote · Open to offers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <span class="section-label">// 02 — experience</span>
+        <h2 class="section-heading">
+          Where I've
+          <span class="muted">shipped.</span>
+        </h2>
+
+        <div class="timeline">
+          <!-- Job 1 -->
+          <article class="job-card">
+            <span class="job-dot" aria-hidden="true"></span>
+            <div class="job-header">
+              <div>
+                <div class="job-title-row">
+                  <h3 class="job-title">Mobile Application Developer</h3>
+                  <span class="now-badge">NOW</span>
+                </div>
+                <div class="job-company">Anchor Talent Solutions · Remote</div>
+              </div>
+              <span class="date-pill">2026 – Present</span>
+            </div>
+
+            <ul class="job-bullets">
+              <li>Lead remote cross-platform delivery for Android &amp; iOS using Flutter and Kotlin</li>
+              <li>Architect scalable, maintainable codebases applying MVVM and clean architecture</li>
+              <li>Build responsive, modern UIs with Jetpack Compose and Flutter following Material Design</li>
+              <li>Integrate REST APIs, Firebase, and third-party SDKs for auth, storage &amp; real-time sync</li>
+              <li class="extra-bullet">Implement and optimize monetization through AdMob and In-App Purchases</li>
+              <li class="extra-bullet">Collaborate asynchronously with distributed designers, backend engineers, and QA across time zones</li>
+              <li class="extra-bullet">Manage the full release cycle — Play Store and App Store deployment, updates &amp; monitoring</li>
+              <li class="extra-bullet">Conduct code reviews and mentor developers to uphold high code quality standards</li>
+            </ul>
+
+            <button type="button" class="toggle-bullets" aria-expanded="false">+ Show more</button>
+          </article>
+
+          <!-- Job 2 -->
+          <article class="job-card">
+            <span class="job-dot" aria-hidden="true"></span>
+            <div class="job-header">
+              <div>
+                <div class="job-title-row">
+                  <h3 class="job-title">Mobile Application Developer</h3>
+                </div>
+                <div class="job-company">Merik Solutions · Islamabad</div>
+              </div>
+              <span class="date-pill">Apr 2024 – 2026</span>
+            </div>
+
+            <ul class="job-bullets">
+              <li>Led end-to-end app development from requirement analysis to Google Play Store deployment</li>
+              <li>Architected scalable applications using MVVM and clean architecture principles</li>
+              <li>Integrated and optimized AdMob ads (Banner, Interstitial, Rewarded) for maximum revenue</li>
+              <li>Implemented In-App Purchases (IAP) and subscription models for sustainable growth</li>
+              <li class="extra-bullet">Integrated REST APIs and third-party services using Retrofit and Volley</li>
+              <li class="extra-bullet">Optimized app performance, memory usage, and smoothness across diverse devices</li>
+              <li class="extra-bullet">Implemented modern UI/UX following Material Design guidelines</li>
+              <li class="extra-bullet">Managed local databases (Room/SQLite) and cloud services like Firebase</li>
+              <li class="extra-bullet">Strategically managed ad placements to balance user experience and monetization</li>
+              <li class="extra-bullet">Developed cross-platform apps using Flutter for shared Android &amp; iOS codebases</li>
+              <li class="extra-bullet">Analyzed user behavior and revenue analytics to refine monetization strategies</li>
+              <li class="extra-bullet">Mentored junior developers, conducted code reviews, and managed Play Console releases</li>
+              <li class="extra-bullet">Worked with Git version control and agile development practices across cross-functional teams</li>
+            </ul>
+
+            <button type="button" class="toggle-bullets" aria-expanded="false">+ Show more</button>
+          </article>
+
+          <!-- Job 3 -->
+          <article class="job-card">
+            <span class="job-dot" aria-hidden="true"></span>
+            <div class="job-header">
+              <div>
+                <div class="job-title-row">
+                  <h3 class="job-title">Android Developer</h3>
+                </div>
+                <div class="job-company">Hypersoft · Islamabad</div>
+              </div>
+              <span class="date-pill">Feb 2022 – Feb 2024</span>
+            </div>
+
+            <ul class="job-bullets">
+              <li>Developed and maintained Android applications using Kotlin, Java, and Jetpack libraries</li>
+              <li>Fixed bugs and improved app stability, reducing crash rates and boosting performance</li>
+              <li>Implemented responsive, user-friendly UI following Material Design principles</li>
+              <li>Integrated REST APIs and handled network operations efficiently</li>
+              <li class="extra-bullet">Collaborated with designers, QA, and backend teams to deliver high-quality features</li>
+              <li class="extra-bullet">Participated in testing, debugging, and optimizing applications for better UX</li>
+              <li class="extra-bullet">Published and maintained applications on the Google Play Store</li>
+              <li class="extra-bullet">Contributed to improving development workflows and team code quality</li>
+            </ul>
+
+            <button type="button" class="toggle-bullets" aria-expanded="false">+ Show more</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <span class="section-label">// 03 — featured projects</span>
+        <h2 class="section-heading">
+          Apps that are
+          <span class="muted">live right now.</span>
+        </h2>
+
+        <div class="projects-stack">
+          <!-- Project A: Panda Bo -->
+          <article class="project-card spotlight-card" id="project-panda">
+            <div class="project-inner">
+              <div class="project-top">
+                <div class="project-identity">
+                  <img src="images/panda-icon.png" alt="Panda Bo – Study Planner app icon" class="project-icon" />
+                  <div>
+                    <h3 class="project-title">Panda Bo – Study Planner</h3>
+                    <p class="project-subtitle">Cross-platform study planner built with Flutter &amp; PHP backend</p>
+                    <div class="project-badges">
+                      <span class="badge lime">50K+ downloads</span>
+                      <span class="badge">★ 4.3 (1.5K reviews)</span>
+                      <span class="badge cyan">Android + iOS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="store-buttons">
+                  <a href="https://play.google.com/store/apps/details?id=com.pandabo" target="_blank" rel="noopener" class="store-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.8 1.8 0 0 1-.61-1.352V3.166c0-.528.23-.998.61-1.352zm11.275 11.278l2.63 2.63-11.09 6.322 8.46-8.952zm3.74-3.74L21.1 10.76c.93.53.93 1.95 0 2.48l-2.475 1.408-2.91-2.91 2.91-2.386zM6.425 1.956l11.09 6.322-2.63 2.63-8.46-8.952z"/></svg>
+                    <span>
+                      <span class="store-btn-sub">GET IT ON</span>
+                      <span class="store-btn-main">Google Play</span>
+                    </span>
+                  </a>
+                  <a href="https://apps.apple.com/us/app/panda-bo-study-planner/id6757384973" target="_blank" rel="noopener" class="store-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.98 1.07.08 2.16-.54 2.83-1.35z"/></svg>
+                    <span>
+                      <span class="store-btn-sub">Download on the</span>
+                      <span class="store-btn-main">App Store</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Built a cross-platform study planner for Android &amp; iOS using Flutter with a PHP backend</li>
+                <li>Designed daily planning workflows to organize and track study schedules and tasks</li>
+                <li>Integrated REST API synchronization and In-App Purchases across both platforms</li>
+                <li>Published and actively maintained on Google Play Store and Apple App Store</li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Flutter</span>
+                <span class="tech-tag">Dart</span>
+                <span class="tech-tag">PHP</span>
+                <span class="tech-tag">REST API</span>
+                <span class="tech-tag">IAP</span>
+              </div>
+
+              <div class="gallery-strip" data-project="Panda Bo – Study Planner">
+                <button type="button" class="screenshot-btn"><img src="images/panda-1.png" alt="Panda Bo screenshot 1" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/panda-2.png" alt="Panda Bo screenshot 2" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/panda-3.png" alt="Panda Bo screenshot 3" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/panda-4.png" alt="Panda Bo screenshot 4" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/panda-5.png" alt="Panda Bo screenshot 5" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/panda-6.png" alt="Panda Bo screenshot 6" loading="lazy" /></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project B: All Language Translator -->
+          <article class="project-card spotlight-card" id="project-translator">
+            <div class="project-inner">
+              <div class="project-top">
+                <div class="project-identity">
+                  <img src="images/translator-icon.png" alt="All Language Translator app icon" class="project-icon" />
+                  <div>
+                    <h3 class="project-title">All Language Translator</h3>
+                    <p class="project-subtitle">Real-time voice interpreter &amp; multi-language translator in Jetpack Compose</p>
+                    <div class="project-badges">
+                      <span class="badge lime">100K+ downloads</span>
+                      <span class="badge">★ 4.3 (1.38K reviews)</span>
+                      <span class="badge cyan">Android</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="store-buttons">
+                  <a href="https://play.google.com/store/apps/details?id=com.translate.talktranslator.interpreter" target="_blank" rel="noopener" class="store-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.8 1.8 0 0 1-.61-1.352V3.166c0-.528.23-.998.61-1.352zm11.275 11.278l2.63 2.63-11.09 6.322 8.46-8.952zm3.74-3.74L21.1 10.76c.93.53.93 1.95 0 2.48l-2.475 1.408-2.91-2.91 2.91-2.386zM6.425 1.956l11.09 6.322-2.63 2.63-8.46-8.952z"/></svg>
+                    <span>
+                      <span class="store-btn-sub">GET IT ON</span>
+                      <span class="store-btn-main">Google Play</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Real-time voice-based translation (STT &amp; TTS) supporting 100+ languages</li>
+                <li>Applied MVVM architecture with ViewModel, Kotlin Coroutines &amp; Flow</li>
+                <li>Background audio processing with persistent notification controls &amp; low latency</li>
+                <li>Integrated AdMob &amp; Meta Ads monetization within a scalable codebase</li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">Jetpack Compose</span>
+                <span class="tech-tag">STT / TTS</span>
+                <span class="tech-tag">MVVM</span>
+                <span class="tech-tag">Coroutines &amp; Flow</span>
+                <span class="tech-tag">AdMob / Meta Ads</span>
+              </div>
+
+              <div class="gallery-strip" data-project="All Language Translator">
+                <button type="button" class="screenshot-btn"><img src="images/translator-1.png" alt="All Language Translator screenshot 1" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/translator-2.png" alt="All Language Translator screenshot 2" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/translator-3.png" alt="All Language Translator screenshot 3" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/translator-4.png" alt="All Language Translator screenshot 4" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/translator-5.png" alt="All Language Translator screenshot 5" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/translator-6.png" alt="All Language Translator screenshot 6" loading="lazy" /></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project C: HD Video Player -->
+          <article class="project-card spotlight-card" id="project-video">
+            <div class="project-inner">
+              <div class="project-top">
+                <div class="project-identity">
+                  <img src="images/video-icon.png" alt="HD Video Player app icon" class="project-icon" />
+                  <div>
+                    <h3 class="project-title">HD Video Player</h3>
+                    <p class="project-subtitle">High-performance all-formats &amp; 4K player powered by Compose + ExoPlayer</p>
+                    <div class="project-badges">
+                      <span class="badge lime">100K+ downloads</span>
+                      <span class="badge">★ 4.2 (987 reviews)</span>
+                      <span class="badge cyan">Android</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="store-buttons">
+                  <a href="https://play.google.com/store/apps/details?id=com.merik.video.player.all.formats" target="_blank" rel="noopener" class="store-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.8 1.8 0 0 1-.61-1.352V3.166c0-.528.23-.998.61-1.352zm11.275 11.278l2.63 2.63-11.09 6.322 8.46-8.952zm3.74-3.74L21.1 10.76c.93.53.93 1.95 0 2.48l-2.475 1.408-2.91-2.91 2.91-2.386zM6.425 1.956l11.09 6.322-2.63 2.63-8.46-8.952z"/></svg>
+                    <span>
+                      <span class="store-btn-sub">GET IT ON</span>
+                      <span class="store-btn-main">Google Play</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Supports all video formats &amp; 4K playback using Jetpack Compose &amp; ExoPlayer</li>
+                <li>Implemented smooth gesture controls, custom playlists &amp; background playback</li>
+                <li>Built vertical short-form Reels feed alongside MVVM, Coroutines &amp; Flow</li>
+                <li>Integrated balanced ad monetization for strong revenue performance</li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">Jetpack Compose</span>
+                <span class="tech-tag">ExoPlayer</span>
+                <span class="tech-tag">MVVM</span>
+                <span class="tech-tag">Coroutines &amp; Flow</span>
+                <span class="tech-tag">AdMob</span>
+              </div>
+
+              <div class="gallery-strip" data-project="HD Video Player">
+                <button type="button" class="screenshot-btn"><img src="images/video-1.png" alt="HD Video Player screenshot 1" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/video-2.png" alt="HD Video Player screenshot 2" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/video-3.png" alt="HD Video Player screenshot 3" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/video-4.png" alt="HD Video Player screenshot 4" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/video-5.png" alt="HD Video Player screenshot 5" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/video-6.png" alt="HD Video Player screenshot 6" loading="lazy" /></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project D: CalmBaby -->
+          <article class="project-card spotlight-card" id="project-calmbaby">
+            <div class="project-inner">
+              <div class="project-top">
+                <div class="project-identity">
+                  <img src="images/calmbaby-icon.png" alt="CalmBaby – Sleep & Meditation app icon" class="project-icon" />
+                  <div>
+                    <h3 class="project-title">CalmBaby – Sleep &amp; Meditation</h3>
+                    <p class="project-subtitle">Soothing audio &amp; baby sleep assistant built with Jetpack Compose</p>
+                    <div class="project-badges">
+                      <span class="badge lime">10K+ downloads</span>
+                      <span class="badge cyan">Android</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="store-buttons">
+                  <a href="https://play.google.com/store/apps/details?id=com.calmbaby.sleep.meditation" target="_blank" rel="noopener" class="store-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.8 1.8 0 0 1-.61-1.352V3.166c0-.528.23-.998.61-1.352zm11.275 11.278l2.63 2.63-11.09 6.322 8.46-8.952zm3.74-3.74L21.1 10.76c.93.53.93 1.95 0 2.48l-2.475 1.408-2.91-2.91 2.91-2.386zM6.425 1.956l11.09 6.322-2.63 2.63-8.46-8.952z"/></svg>
+                    <span>
+                      <span class="store-btn-sub">GET IT ON</span>
+                      <span class="store-btn-main">Google Play</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Curated soothing white noise, lullabies &amp; nature sounds for infant sleep</li>
+                <li>Background audio playback with notification controls and custom playlists</li>
+                <li>Engineered for low battery consumption using MVVM, Coroutines &amp; Flow</li>
+                <li>Integrated AdMob &amp; Meta Ads monetization without disrupting calming flows</li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">Jetpack Compose</span>
+                <span class="tech-tag">MVVM</span>
+                <span class="tech-tag">Coroutines &amp; Flow</span>
+                <span class="tech-tag">Audio Playback</span>
+                <span class="tech-tag">AdMob / Meta Ads</span>
+              </div>
+
+              <div class="gallery-strip" data-project="CalmBaby – Sleep &amp; Meditation">
+                <button type="button" class="screenshot-btn"><img src="images/calmbaby-1.png" alt="CalmBaby screenshot 1" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/calmbaby-2.png" alt="CalmBaby screenshot 2" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/calmbaby-3.png" alt="CalmBaby screenshot 3" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/calmbaby-4.png" alt="CalmBaby screenshot 4" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/calmbaby-5.png" alt="CalmBaby screenshot 5" loading="lazy" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/calmbaby-6.png" alt="CalmBaby screenshot 6" loading="lazy" /></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project E: Vein -->
+          <article class="project-card spotlight-card" id="project-vein">
+            <div class="project-inner">
+              <div class="project-top">
+                <div class="project-identity">
+                  <img src="images/vein-icon.png" alt="Vein – Water & Supplements app icon" class="project-icon" />
+                  <div>
+                    <h3 class="project-title">Vein – Water &amp; Supplements</h3>
+                    <p class="project-subtitle">Daily hydration &amp; supplement habit tracker built for iOS</p>
+                    <div class="project-badges">
+                      <span class="badge lime">Live on App Store</span>
+                      <span class="badge cyan">iOS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="store-buttons">
+                  <a href="https://apps.apple.com/pk/app/vein-water-supplements/id6808353621" target="_blank" rel="noopener" class="store-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.98 1.07.08 2.16-.54 2.83-1.35z"/></svg>
+                    <span>
+                      <span class="store-btn-sub">Download on the</span>
+                      <span class="store-btn-main">App Store</span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <ul class="project-bullets">
+                <li>Tracks daily water intake and supplement routines with clean quick-log UX</li>
+                <li>Smart reminders and personalized daily hydration goals to drive consistency</li>
+                <li>Clear progress visualizations for daily intake and supplement streaks</li>
+                <li>Integrated weekly &amp; yearly premium subscriptions via Apple In-App Purchases</li>
+              </ul>
+
+              <div class="tech-tags">
+                <span class="tech-tag">iOS</span>
+                <span class="tech-tag">In-App Purchases</span>
+                <span class="tech-tag">Subscriptions</span>
+                <span class="tech-tag">Smart Reminders</span>
+                <span class="tech-tag">App Store Connect</span>
+              </div>
+
+              <div class="gallery-strip" data-project="Vein – Water &amp; Supplements">
+                <button type="button" class="screenshot-btn"><img src="images/vein-1.png" alt="Vein screenshot 1" loading="lazy" onerror="this.closest('.screenshot-btn').remove()" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/vein-2.png" alt="Vein screenshot 2" loading="lazy" onerror="this.closest('.screenshot-btn').remove()" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/vein-3.png" alt="Vein screenshot 3" loading="lazy" onerror="this.closest('.screenshot-btn').remove()" /></button>
+                <button type="button" class="screenshot-btn"><img src="images/vein-4.png" alt="Vein screenshot 4" loading="lazy" onerror="this.closest('.screenshot-btn').remove()" /></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <span class="section-label">// 04 — skills &amp; languages</span>
+        <h2 class="section-heading">
+          Tools I build
+          <span class="muted">products with.</span>
+        </h2>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 class="skill-card-title">Mobile &amp; UI</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Kotlin</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">Flutter</span>
+              <span class="skill-pill">Dart</span>
+              <span class="skill-pill">Jetpack Compose</span>
+              <span class="skill-pill">Material Design</span>
+              <span class="skill-pill">ExoPlayer</span>
+              <span class="skill-pill">Android SDK</span>
+              <span class="skill-pill">iOS</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-card-title">Architecture &amp; Data</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">MVVM</span>
+              <span class="skill-pill">Clean Architecture</span>
+              <span class="skill-pill">Coroutines</span>
+              <span class="skill-pill">Flow</span>
+              <span class="skill-pill">Room</span>
+              <span class="skill-pill">SQLite</span>
+              <span class="skill-pill">Firebase</span>
+              <span class="skill-pill">REST APIs</span>
+              <span class="skill-pill">Retrofit</span>
+              <span class="skill-pill">Volley</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 class="skill-card-title">Monetization &amp; Release</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">AdMob</span>
+              <span class="skill-pill">Meta Ads</span>
+              <span class="skill-pill">Ads Mediation</span>
+              <span class="skill-pill">In-App Purchases</span>
+              <span class="skill-pill">Subscriptions</span>
+              <span class="skill-pill">Play Console</span>
+              <span class="skill-pill">App Store Connect</span>
+              <span class="skill-pill">Git/GitHub</span>
+              <span class="skill-pill">Agile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="languages-card" id="languagesCard">
+          <h3 class="skill-card-title">Languages</h3>
+          <div class="lang-list">
+            <div class="lang-item">
+              <div class="lang-item-head">
+                <span class="lang-name">Urdu</span>
+                <span class="lang-level">Native · 100%</span>
+              </div>
+              <div class="lang-bar-bg">
+                <div class="lang-bar-fill" data-width="100%"></div>
+              </div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-item-head">
+                <span class="lang-name">English (Listening / Reading / Writing)</span>
+                <span class="lang-level">C2 · 96%</span>
+              </div>
+              <div class="lang-bar-bg">
+                <div class="lang-bar-fill" data-width="96%"></div>
+              </div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-item-head">
+                <span class="lang-name">English (Spoken)</span>
+                <span class="lang-level">B2 · 72%</span>
+              </div>
+              <div class="lang-bar-bg">
+                <div class="lang-bar-fill" data-width="72%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EDUCATION -->
+    <section id="education" class="reveal">
+      <div class="container">
+        <span class="section-label">// 05 — education</span>
+        <h2 class="section-heading">
+          Academic
+          <span class="muted">foundation.</span>
+        </h2>
+
+        <article class="edu-card">
+          <div class="edu-icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="edu-content">
+            <div class="edu-header">
+              <div>
+                <h3 class="edu-degree">Bachelor of Computer Science</h3>
+                <div class="edu-school">Khushal Khan Khattak University, Karak</div>
+              </div>
+              <span class="date-pill">2018 – 2022</span>
+            </div>
+
+            <ul class="edu-checklist">
+              <li>CS &amp; software engineering fundamentals</li>
+              <li>OOP with Java</li>
+              <li>Data Structures &amp; Algorithms</li>
+              <li>DBMS (SQL)</li>
+              <li>Android development</li>
+              <li>SDLC &amp; Agile</li>
+              <li>OS &amp; networks</li>
+              <li>HTML/CSS/JS basics</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <span class="section-label">// 06 — contact</span>
+        <div class="contact-box">
+          <div class="contact-inner">
+            <h2 class="contact-heading">Have an app idea? <span>Let's build it.</span></h2>
+            <p class="contact-sub">
+              I'm open to remote full-time roles and select freelance mobile engineering projects across Android &amp; iOS.
+            </p>
+            <a href="mailto:saeedkhattak1@outlook.com" class="contact-email">saeedkhattak1@outlook.com</a>
+
+            <div class="contact-buttons">
+              <a href="https://www.linkedin.com/in/saeed-khattak-%F0%9F%93%B1-b341aa184/" target="_blank" rel="noopener" class="btn-primary">LinkedIn →</a>
+              <a href="https://github.com/saeed-dev-tech" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+              <a href="https://wa.me/923109964234" target="_blank" rel="noopener" class="btn-outline">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. FOOTER -->
+  <footer>
+    <div class="container">
+      &copy; <span id="yearNow">2026</span> Saeed Ullah · Designed &amp; built with ☕ in Islamabad
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close lightbox">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous screenshot">←</button>
+    <div class="lightbox-stage">
+      <img src="" alt="Expanded app screenshot" class="lightbox-img" id="lbImg" />
+    </div>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next screenshot">→</button>
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script>
+    (function () {
+      // Dynamic footer year
+      const yearEl = document.getElementById('yearNow');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Navbar scroll blur + mobile hamburger dropdown
+      const navbar = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      function updateNavbar() {
+        if (window.scrollY > 24) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+      updateNavbar();
+
+      // Hire Me two-option picker (WhatsApp & Email)
+      const hireWrap = document.getElementById('hireWrap');
+      const hireBtn = document.getElementById('hireBtn');
+      const hireDropdown = document.getElementById('hireDropdown');
+      const mobileHireBtn = document.getElementById('mobileHireBtn');
+      const mobileHireOptions = document.getElementById('mobileHireOptions');
+
+      function closeHireDropdown() {
+        if (hireDropdown && hireBtn) {
+          hireDropdown.classList.remove('open');
+          hireBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (hireBtn && hireDropdown) {
+        hireBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = hireDropdown.classList.toggle('open');
+          hireBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        hireDropdown.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', closeHireDropdown);
+        });
+      }
+
+      if (mobileHireBtn && mobileHireOptions) {
+        mobileHireBtn.addEventListener('click', function () {
+          const isOpen = mobileHireOptions.classList.toggle('open');
+          mobileHireBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          hamburger.setAttribute('aria-expanded', String(isOpen));
+          if (!isOpen && mobileHireOptions && mobileHireBtn) {
+            mobileHireOptions.classList.remove('open');
+            mobileHireBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            if (mobileHireOptions && mobileHireBtn) {
+              mobileHireOptions.classList.remove('open');
+              mobileHireBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (hireWrap && !hireWrap.contains(e.target)) {
+          closeHireDropdown();
+        }
+        if (navbar && mobileMenu && hamburger && !navbar.contains(e.target) && mobileMenu.classList.contains('open')) {
+          mobileMenu.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeHireDropdown();
+        }
+      });
+
+      // Hero Typing Animation
+      const typingEl = document.getElementById('typingText');
+      const phrases = [
+        'Android apps with Kotlin.',
+        'cross-platform apps with Flutter.',
+        'modern UIs with Jetpack Compose.',
+        'apps with 260K+ downloads.',
+        'apps that earn — AdMob & IAP.'
+      ];
+      if (typingEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let phraseIdx = 0;
+        let charIdx = phrases[0].length;
+        let deleting = true;
+
+        function tickTyping() {
+          const current = phrases[phraseIdx];
+          if (deleting) {
+            charIdx--;
+            typingEl.textContent = current.slice(0, charIdx);
+            if (charIdx <= 0) {
+              deleting = false;
+              phraseIdx = (phraseIdx + 1) % phrases.length;
+              setTimeout(tickTyping, 320);
+              return;
+            }
+            setTimeout(tickTyping, 28);
+          } else {
+            charIdx++;
+            typingEl.textContent = current.slice(0, charIdx);
+            if (charIdx >= current.length) {
+              deleting = true;
+              setTimeout(tickTyping, 1850);
+              return;
+            }
+            setTimeout(tickTyping, 52);
+          }
+        }
+        setTimeout(tickTyping, 1700);
+      }
+
+      // Scroll-Reveal IntersectionObserver
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // Animated Count-up for Stats Bar
+      const statValues = document.querySelectorAll('.stat-value[data-target]');
+      function animateCounter(el) {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        function frame(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = target * eased;
+          el.textContent = (decimals ? value.toFixed(decimals) : Math.round(value)) + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            el.textContent = (decimals ? target.toFixed(decimals) : target) + suffix;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      if (statValues.length) {
+        const statsSection = document.querySelector('.stats-section');
+        if ('IntersectionObserver' in window && statsSection) {
+          const statsObs = new IntersectionObserver(
+            function (entries, obs) {
+              if (entries[0].isIntersecting) {
+                statValues.forEach(animateCounter);
+                obs.disconnect();
+              }
+            },
+            { threshold: 0.25 }
+          );
+          statsObs.observe(statsSection);
+        } else {
+          statValues.forEach(animateCounter);
+        }
+      }
+
+      // Animated Language Gradient Bars
+      const langCard = document.getElementById('languagesCard');
+      const langBars = document.querySelectorAll('.lang-bar-fill[data-width]');
+      function fillLangBars() {
+        langBars.forEach(function (bar) {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+      if (langCard && 'IntersectionObserver' in window) {
+        const langObs = new IntersectionObserver(
+          function (entries, obs) {
+            if (entries[0].isIntersecting) {
+              fillLangBars();
+              obs.disconnect();
+            }
+          },
+          { threshold: 0.25 }
+        );
+        langObs.observe(langCard);
+      } else {
+        fillLangBars();
+      }
+
+      // Experience "+ Show more / − Show less" Toggle
+      document.querySelectorAll('.toggle-bullets').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.job-card');
+          const expanded = card.classList.toggle('expanded');
+          btn.setAttribute('aria-expanded', String(expanded));
+          btn.textContent = expanded ? '− Show less' : '+ Show more';
+        });
+      });
+
+      // Mouse-following Radial Spotlight Glow on Project Cards
+      document.querySelectorAll('.spotlight-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Fullscreen Lightbox for Project Screenshots
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+
+      let activeItems = [];
+      let activeIndex = 0;
+      let activeTitle = '';
+
+      function renderLightbox() {
+        if (!activeItems.length) return;
+        const item = activeItems[activeIndex];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = activeTitle + ' · ' + (activeIndex + 1) + ' / ' + activeItems.length;
+      }
+
+      function openLightbox(galleryEl, clickedBtn) {
+        const imgs = Array.from(galleryEl.querySelectorAll('.screenshot-btn img'));
+        if (!imgs.length) return;
+        activeTitle = galleryEl.dataset.project || 'App Screenshot';
+        activeItems = imgs.map(function (img) {
+          return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || activeTitle };
+        });
+        const clickedImg = clickedBtn.querySelector('img');
+        activeIndex = Math.max(0, imgs.indexOf(clickedImg));
+        renderLightbox();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function stepLightbox(delta) {
+        if (!activeItems.length) return;
+        activeIndex = (activeIndex + delta + activeItems.length) % activeItems.length;
+        renderLightbox();
+      }
+
+      document.querySelectorAll('.gallery-strip').forEach(function (strip) {
+        strip.addEventListener('click', function (e) {
+          const btn = e.target.closest('.screenshot-btn');
+          if (btn) {
+            openLightbox(strip, btn);
+          }
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', function () { stepLightbox(-1); });
+      lbNext.addEventListener('click', function () { stepLightbox(1); });
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') stepLightbox(-1);
+        else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+    })();
+  </script>
+</body>
+</html>
